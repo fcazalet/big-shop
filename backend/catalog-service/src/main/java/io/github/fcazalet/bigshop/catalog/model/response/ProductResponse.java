@@ -5,6 +5,8 @@ public class ProductResponse {
     private String sku;
     private String title;
     private String description;
+    private String urlKey;
+    private String imageUrl;
 
     public Long getId() {
         return id;
@@ -36,5 +38,21 @@ public class ProductResponse {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getUrlKey() {
+        return urlKey;
+    }
+
+    public void setUrlKey(String urlKey) {
+        this.urlKey = urlKey;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }

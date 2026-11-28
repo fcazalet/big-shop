@@ -7,7 +7,12 @@ import org.springframework.data.annotation.LastModifiedDate;
 import java.util.Date;
 
 @Entity
-@Table(name = "product")
+@Table(
+        name = "product",
+        uniqueConstraints = {
+                @UniqueConstraint(name = "uk_product_url_key", columnNames = "url_key")
+        }
+)
 public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -15,6 +20,10 @@ public class Product {
     private String sku;
     private String title;
     private String description;
+    @Column(name = "url_key", nullable = false, length = 255)
+    private String urlKey;
+    @Column(name = "image_key", length = 500)
+    private String imageKey;
     @CreatedDate
     @Column(name = "created_at")
     private Date createdAt;
@@ -52,6 +61,22 @@ public class Product {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getUrlKey() {
+        return urlKey;
+    }
+
+    public void setUrlKey(String urlKey) {
+        this.urlKey = urlKey;
+    }
+
+    public String getImageKey() {
+        return imageKey;
+    }
+
+    public void setImageKey(String imageKey) {
+        this.imageKey = imageKey;
     }
 
     public Date getCreatedAt() {
