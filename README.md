@@ -40,7 +40,7 @@ flowchart LR
         Frontstore[Frontstore Web App]
     end
     subgraph Admin User
-        Admin[Admin Web App]
+        Backoffice[Backoffice Web App]
     end
     subgraph Services
         API[API gateway]
@@ -62,9 +62,9 @@ flowchart LR
     Frontstore -->|Login| Keycloak
     Keycloak --> |AccessToken| Frontstore
     Frontstore --> API
-    Admin -->|Login| Keycloak
-    Keycloak --> |AccessToken| Admin
-    Admin --> API
+    Backoffice -->|Login| Keycloak
+    Keycloak --> |AccessToken| Backoffice
+    Backoffice --> API
     API -. Token Validation .-> Keycloak
     Keycloak --> KeycloakDB
     API --> Customer
