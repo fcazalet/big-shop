@@ -5,6 +5,7 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
 import java.util.Date;
+import java.util.List;
 
 @Entity
 @Table(
@@ -22,8 +23,15 @@ public class Product {
     private String description;
     @Column(name = "url_key", nullable = false, length = 255)
     private String urlKey;
-    @Column(name = "image_key", length = 500)
-    private String imageKey;
+    @ManyToMany
+    @JoinTable(
+            name = "product_category",
+            joinColumns = @JoinColumn(name = "product_id"),
+            inverseJoinColumns = @JoinColumn(name = "category_id"))
+    private List<Category> categories;
+    @OneToMany
+    @JoinColumn(name="parent_id")
+    private List<ProductImage> images;
     @CreatedDate
     @Column(name = "created_at")
     private Date createdAt;
@@ -71,12 +79,12 @@ public class Product {
         this.urlKey = urlKey;
     }
 
-    public String getImageKey() {
-        return imageKey;
+    public List<Category> getCategories() {
+        return categories;
     }
 
-    public void setImageKey(String imageKey) {
-        this.imageKey = imageKey;
+    public void setCategories(List<Category> categories) {
+        this.categories = categories;
     }
 
     public Date getCreatedAt() {
