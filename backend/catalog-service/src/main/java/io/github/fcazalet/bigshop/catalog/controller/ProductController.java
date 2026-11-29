@@ -49,7 +49,7 @@ public class ProductController {
 
 
     @PostMapping()
-    public ResponseEntity<ProductResponse> getProduct(@PathVariable Long productId) {
+    public ResponseEntity<ProductResponse> saveProduct(@PathVariable Long productId) {
         ProductResponse product = productService.getProduct(productId);
         if (product == null) {
             return ResponseEntity.notFound().build();

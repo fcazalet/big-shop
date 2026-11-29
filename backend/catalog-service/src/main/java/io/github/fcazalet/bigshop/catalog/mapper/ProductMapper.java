@@ -17,7 +17,6 @@ public class ProductMapper {
         response.setTitle(product.getTitle());
         response.setDescription(product.getDescription());
         response.setUrlKey(product.getUrlKey());
-        response.setImageUrl("URL_BASE_TODO" + product.getImageKey()); // TODO add url base
         return response;
     }
 }
