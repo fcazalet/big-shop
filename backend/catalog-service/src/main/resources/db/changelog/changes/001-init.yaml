@@ -1,40 +1,204 @@
 databaseChangeLog:
-- changeSet:
-    id: 1795367846627-1
-    author: fcazalet (generated)
-    changes:
-    - createSequence:
-        incrementBy: 50
-        sequenceName: product_seq
-        startValue: 1
-- changeSet:
-    id: 1795367846627-2
-    author: fcazalet (generated)
-    changes:
-    - createTable:
-        columns:
-        - column:
-            constraints:
-              nullable: false
-              primaryKey: true
-              primaryKeyName: productPK
-            defaultValueComputed: nextval('product_seq'::regclass)
-            name: id
-            type: BIGINT
-        - column:
-            name: created_at
-            type: TIMESTAMP(6) WITHOUT TIME ZONE
-        - column:
-            name: description
-            type: VARCHAR(255)
-        - column:
-            name: last_modified_at
-            type: TIMESTAMP(6) WITHOUT TIME ZONE
-        - column:
-            name: sku
-            type: VARCHAR(255)
-        - column:
-            name: title
-            type: VARCHAR(255)
-        tableName: product
+    - changeSet:
+          id: 1796021269343-1
+          author: florian (generated)
+          changes:
+              - createSequence:
+                    incrementBy: 50
+                    sequenceName: category_seq
+                    startValue: 1
+    - changeSet:
+          id: 1796021269343-2
+          author: florian (generated)
+          changes:
+              - createSequence:
+                    incrementBy: 50
+                    sequenceName: product_image_seq
+                    startValue: 1
+    - changeSet:
+          id: 1796021269343-3
+          author: florian (generated)
+          changes:
+              - createSequence:
+                    incrementBy: 50
+                    sequenceName: product_seq
+                    startValue: 1
+    - changeSet:
+          id: 1796021269343-4
+          author: florian (generated)
+          changes:
+              - createTable:
+                    columns:
+                        - column:
+                              constraints:
+                                  nullable: false
+                                  primaryKey: true
+                                  primaryKeyName: categoryPK
+                              defaultValueComputed: nextval('category_seq'::regclass)
+                              name: id
+                              type: BIGINT
+                        - column:
+                              constraints:
+                                  nullable: false
+                              name: level
+                              type: INTEGER
+                        - column:
+                              name: name
+                              type: VARCHAR(255)
+                        - column:
+                              name: parent_id
+                              type: BIGINT
+                    tableName: category
+    - changeSet:
+          id: 1796021269343-5
+          author: florian (generated)
+          changes:
+              - createTable:
+                    columns:
+                        - column:
+                              constraints:
+                                  nullable: false
+                                  primaryKey: true
+                                  primaryKeyName: productPK
+                              defaultValueComputed: nextval('product_seq'::regclass)
+                              name: id
+                              type: BIGINT
+                        - column:
+                              name: created_at
+                              type: TIMESTAMP(6) WITHOUT TIME ZONE
+                        - column:
+                              name: description
+                              type: VARCHAR(255)
+                        - column:
+                              name: last_modified_at
+                              type: TIMESTAMP(6) WITHOUT TIME ZONE
+                        - column:
+                              name: sku
+                              type: VARCHAR(255)
+                        - column:
+                              name: title
+                              type: VARCHAR(255)
+                        - column:
+                              constraints:
+                                  nullable: false
+                              name: url_key
+                              type: VARCHAR(255)
+                    tableName: product
+    - changeSet:
+          id: 1796021269343-6
+          author: florian (generated)
+          changes:
+              - createTable:
+                    columns:
+                        - column:
+                              constraints:
+                                  nullable: false
+                              name: product_id
+                              type: BIGINT
+                        - column:
+                              constraints:
+                                  nullable: false
+                              name: category_id
+                              type: BIGINT
+                    tableName: product_category
+    - changeSet:
+          id: 1796021269343-7
+          author: florian (generated)
+          changes:
+              - createTable:
+                    columns:
+                        - column:
+                              constraints:
+                                  nullable: false
+                                  primaryKey: true
+                                  primaryKeyName: product_imagePK
+                              defaultValueComputed: nextval('product_image_seq'::regclass)
+                              name: id
+                              type: BIGINT
+                        - column:
+                              name: image_key
+                              type: VARCHAR(500)
+                        - column:
+                              name: index
+                              type: INTEGER
+                        - column:
+                              name: product_id
+                              type: BIGINT
+                        - column:
+                              name: parent_id
+                              type: BIGINT
+                    tableName: product_image
+    - changeSet:
+          id: 1796021269343-8
+          author: florian (generated)
+          changes:
+              - addUniqueConstraint:
+                    columnNames: url_key
+                    constraintName: uk_product_url_key
+                    tableName: product
+    - changeSet:
+          id: 1796021269343-9
+          author: florian (generated)
+          changes:
+              - addForeignKeyConstraint:
+                    baseColumnNames: parent_id
+                    baseTableName: product_image
+                    constraintName: FK1bl6a3o4v14i5hmqy9j4sm0x0
+                    deferrable: false
+                    initiallyDeferred: false
+                    referencedColumnNames: id
+                    referencedTableName: product
+                    validate: true
+    - changeSet:
+          id: 1796021269343-10
+          author: florian (generated)
+          changes:
+              - addForeignKeyConstraint:
+                    baseColumnNames: product_id
+                    baseTableName: product_category
+                    constraintName: FK2k3smhbruedlcrvu6clued06x
+                    deferrable: false
+                    initiallyDeferred: false
+                    referencedColumnNames: id
+                    referencedTableName: product
+                    validate: true
+    - changeSet:
+          id: 1796021269343-11
+          author: florian (generated)
+          changes:
+              - addForeignKeyConstraint:
+                    baseColumnNames: parent_id
+                    baseTableName: category
+                    constraintName: FK2y94svpmqttx80mshyny85wqr
+                    deferrable: false
+                    initiallyDeferred: false
+                    referencedColumnNames: id
+                    referencedTableName: category
+                    validate: true
+    - changeSet:
+          id: 1796021269343-12
+          author: florian (generated)
+          changes:
+              - addForeignKeyConstraint:
+                    baseColumnNames: product_id
+                    baseTableName: product_image
+                    constraintName: FK6oo0cvcdtb6qmwsga468uuukk
+                    deferrable: false
+                    initiallyDeferred: false
+                    referencedColumnNames: id
+                    referencedTableName: product
+                    validate: true
+    - changeSet:
+          id: 1796021269343-13
+          author: florian (generated)
+          changes:
+              - addForeignKeyConstraint:
+                    baseColumnNames: category_id
+                    baseTableName: product_category
+                    constraintName: FKkud35ls1d40wpjb5htpp14q4e
+                    deferrable: false
+                    initiallyDeferred: false
+                    referencedColumnNames: id
+                    referencedTableName: category
+                    validate: true
 
