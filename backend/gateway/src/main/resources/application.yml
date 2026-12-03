@@ -20,6 +20,14 @@ spring:
               filters:
                 - StripPrefix=1
 
+            # /api/catalog/** -> catalog-service /products/** etc.
+            - id: catalog-service
+              uri: ${CATALOG_SERVICE_URL:http://localhost:8082}
+              predicates:
+                - Path=/api/catalog/**
+              filters:
+                - StripPrefix=2
+
 management:
   endpoints:
     web:
