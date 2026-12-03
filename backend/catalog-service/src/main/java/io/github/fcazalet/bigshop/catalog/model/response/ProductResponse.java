@@ -1,5 +1,7 @@
 package io.github.fcazalet.bigshop.catalog.model.response;
 
+import java.math.BigDecimal;
+
 public class ProductResponse {
     private Long id;
     private String sku;
@@ -7,6 +9,8 @@ public class ProductResponse {
     private String description;
     private String urlKey;
     private String imageUrl;
+    private BigDecimal price;
+    private String currency;
 
     public Long getId() {
         return id;
@@ -54,5 +58,21 @@ public class ProductResponse {
 
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(String currency) {
+        this.currency = currency;
     }
 }

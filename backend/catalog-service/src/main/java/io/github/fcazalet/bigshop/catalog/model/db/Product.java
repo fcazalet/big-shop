@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -23,6 +24,10 @@ public class Product {
     private String description;
     @Column(name = "url_key", nullable = false, length = 255)
     private String urlKey;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal price;
+    @Column(nullable = false, length = 3)
+    private String currency;
     @ManyToMany
     @JoinTable(
             name = "product_category",
@@ -77,6 +82,22 @@ public class Product {
 
     public void setUrlKey(String urlKey) {
         this.urlKey = urlKey;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(String currency) {
+        this.currency = currency;
     }
 
     public List<Category> getCategories() {

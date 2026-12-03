@@ -17,6 +17,11 @@ public class ProductMapper {
         response.setTitle(product.getTitle());
         response.setDescription(product.getDescription());
         response.setUrlKey(product.getUrlKey());
+        response.setPrice(product.getPrice());
+        response.setCurrency(product.getCurrency());
+        if (product.getImages() != null && !product.getImages().isEmpty()) {
+            response.setImageUrl(product.getImages().get(0).getImageKey());
+        }
         return response;
     }
 }
