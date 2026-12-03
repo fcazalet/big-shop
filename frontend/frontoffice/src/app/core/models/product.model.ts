@@ -1,11 +1,10 @@
-
 export interface Product {
     id: number;
-    name: string;
+    sku: string;
+    title: string;
     description: string;
+    urlKey: string;
+    imageUrl: string | null;
     price: number;
-    image: string;
-    category: string;
-    stock: number;
-    active: boolean;
+    currency: string;
 }

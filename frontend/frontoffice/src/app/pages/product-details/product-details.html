@@ -1,15 +1,15 @@
-@if (product) {
+@if (failed()) {
+    <h2>Product not found</h2>
+} @else if (product(); as currentProduct) {
 
-    <h1>{{ product.name }}</h1>
+    <h1>{{ currentProduct.title }}</h1>
 
-    <img [src]="product.image" [alt]="product.name">
+    <img [src]="currentProduct.imageUrl" [alt]="currentProduct.title">
 
-    <p>{{ product.description }}</p>
+    <p>{{ currentProduct.description }}</p>
 
-    <h2>{{ product.price }} €</h2>
-
-    <p>Stock: {{ product.stock }}</p>
+    <h2>{{ currentProduct.price | currency: currentProduct.currency }}</h2>
 
 } @else {
-    <h2>Product not found</h2>
+    <p aria-busy="true">Loading…</p>
 }

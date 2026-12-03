@@ -1,27 +1,32 @@
 <h1>Our products</h1>
 
-<div class="products">
+@if (failed()) {
+    <p role="alert">We could not load the products. Please try again later.</p>
+} @else {
 
-    @for (product of products; track product.id) {
+    <div class="products">
 
-        <div class="product-card">
+        @for (product of products(); track product.id) {
 
-            <img [src]="product.image" [alt]="product.name">
+            <div class="product-card">
 
-            <h2>{{ product.name }}</h2>
+                <img [src]="product.imageUrl" [alt]="product.title">
 
-            <p>{{ product.description }}</p>
+                <h2>{{ product.title }}</h2>
 
-            <strong>{{ product.price }} €</strong>
+                <p>{{ product.description }}</p>
 
-            <a [routerLink]="['/products', product.id]">
-                View details
-            </a>
+                <strong>{{ product.price | currency: product.currency }}</strong>
 
-        </div>
+                <a [routerLink]="['/products', product.urlKey]">
+                    View details
+                </a>
 
-    } @empty {
-        <p>No products available.</p>
-    }
+            </div>
 
-</div>
+        } @empty {
+            <p>No products available.</p>
+        }
+
+    </div>
+}

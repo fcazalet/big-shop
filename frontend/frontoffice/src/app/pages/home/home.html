@@ -1,7 +1,42 @@
 <section class="hero">
     <h1>Welcome to Big-Shop</h1>
-
-    <p>This is under construction.</p>
-
+    <p>Discover our latest arrivals.</p>
     <a routerLink="/products">Explore products</a>
+</section>
+
+<section class="latest" aria-labelledby="latest-title">
+    <h2 id="latest-title">Latest products</h2>
+
+    @let items = products();
+
+    @if (failed()) {
+        <p class="state" role="alert">We could not load the latest products. Please try again later.</p>
+        <button type="button" (click)="retry()">Retry</button>
+    } @else if (items === null) {
+        <ul class="grid" aria-busy="true">
+            @for (n of skeletons; track n) {
+                <li class="card skeleton"></li>
+            }
+        </ul>
+    } @else if (items.length === 0) {
+        <p class="state">No products yet.</p>
+    } @else {
+        <ul class="grid">
+            @for (product of items; track product.id) {
+                <li class="card">
+                    <a [routerLink]="['/products', product.urlKey]">
+                        <img
+                                [src]="product.imageUrl"
+                                [alt]="product.title"
+                                width="400"
+                                height="400"
+                                loading="lazy"
+                        />
+                        <h3>{{ product.title }}</h3>
+                        <p class="price">{{ product.price | currency: product.currency }}</p>
+                    </a>
+                </li>
+            }
+        </ul>
+    }
 </section>

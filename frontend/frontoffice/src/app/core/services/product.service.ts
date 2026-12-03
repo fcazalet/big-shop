@@ -1,78 +1,41 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable, map } from 'rxjs';
+
+import { API_BASE_URL } from '../api/api-base-url';
+import { Page } from '../models/page.model';
 import { Product } from '../models/product.model';
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
 export class ProductService {
-  private products: Product[] = [
-    {
-      id: 1,
-      name: 'Laptop',
-      description: 'Powerful laptop for everyday use.',
-      price: 899,
-      image: 'assets/images/laptop.jpg',
-      category: 'Electronics',
-      stock: 10,
-      active: true
-    },
-    {
-      id: 2,
-      name: 'Smartphone',
-      description: 'Latest generation smartphone.',
-      price: 599,
-      image: 'assets/images/smartphone.jpg',
-      category: 'Electronics',
-      stock: 20,
-      active: true
-    },
-    {
-      id: 3,
-      name: 'Headphones',
-      description: 'Wireless noise cancelling headphones.',
-      price: 99,
-      image: 'assets/images/headphones.jpg',
-      category: 'Accessories',
-      stock: 15,
-      active: true
+
+    private readonly http = inject(HttpClient);
+    private readonly baseUrl = inject(API_BASE_URL);
+
+    /** Most recently added products, shown on the home page. */
+    latest(limit = 8): Observable<Product[]> {
+        const params = new HttpParams().set('page', '0').set('size', limit);
+        return this.http
+            .get<Page<Product>>(`${this.baseUrl}/catalog/products`, { params })
+            .pipe(map((page) => page.items));
     }
-  ];
 
-  // Get all products
-  getProducts(): Product[] {
-    // return this.http.get<Product[]>('/api/products');
-    return this.products;
-  }
-
-  // Get a product by ID
-  getProductById(id: number): Product | undefined {
-    // return this.http.get<Product>(`/api/products/${id}`);
-    return this.products.find(product => product.id === id);
-  }
-
-  // Get active products
-  getActiveProducts(): Product[] {
-    return this.products.filter(product => product.active);
-  }
-
-  // Add a product
-  addProduct(product: Product): void {
-    this.products.push(product);
-  }
-
-  // Update a product
-  updateProduct(updatedProduct: Product): void {
-    const index = this.products.findIndex(
-        product => product.id === updatedProduct.id
-    );
-
-    if (index !== -1) {
-      this.products[index] = updatedProduct;
+    /** Paginated product list with optional keyword and category filters. */
+    getProducts(page = 0, size = 12, q?: string, category?: string): Observable<Page<Product>> {
+        let params = new HttpParams().set('page', page).set('size', size);
+        if (q) {
+            params = params.set('q', q);
+        }
+        if (category) {
+            params = params.set('category', category);
+        }
+        return this.http.get<Page<Product>>(`${this.baseUrl}/catalog/products`, { params });
     }
-  }
 
-  // Delete a product
-  deleteProduct(id: number): void {
-    this.products = this.products.filter(product => product.id !== id);
-  }
+    /** Get a product by its URL key (slug). */
+    getProductByUrlKey(urlKey: string): Observable<Product> {
+        return this.http.get<Product>(`${this.baseUrl}/catalog/products/slug/${encodeURIComponent(urlKey)}`);
+    }
 }

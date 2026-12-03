@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { ProductService } from '../../core/services/product.service';
@@ -10,16 +10,20 @@ import { Product } from '../../core/models/product.model';
   templateUrl: './product-details.html',
   styleUrl: './product-details.scss'
 })
-export class ProductDetails implements OnInit {
+export class ProductDetails {
 
   private route = inject(ActivatedRoute);
   private productService = inject(ProductService);
 
-  product?: Product;
+  readonly product = signal<Product | null>(null);
+  readonly failed = signal(false);
 
-  ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
+  constructor() {
+    const slug = this.route.snapshot.paramMap.get('slug') ?? '';
 
-    this.product = this.productService.getProductById(id);
+    this.productService.getProductByUrlKey(slug).subscribe({
+      next: (product) => this.product.set(product),
+      error: () => this.failed.set(true)
+    });
   }
 }

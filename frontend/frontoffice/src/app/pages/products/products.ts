@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { ProductService } from '../../core/services/product.service';
@@ -11,13 +11,17 @@ import { Product } from '../../core/models/product.model';
   templateUrl: './products.html',
   styleUrl: './products.scss'
 })
-export class Products implements OnInit {
+export class Products {
 
   private productService = inject(ProductService);
 
-  products: Product[] = [];
+  readonly products = signal<Product[]>([]);
+  readonly failed = signal(false);
 
-  ngOnInit(): void {
-    this.products = this.productService.getActiveProducts();
+  constructor() {
+    this.productService.getProducts().subscribe({
+      next: (page) => this.products.set(page.items),
+      error: () => this.failed.set(true)
+    });
   }
 }
